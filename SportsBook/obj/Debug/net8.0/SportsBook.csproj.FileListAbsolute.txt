@@ -1,0 +1,11 @@
+/Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook/bin/Debug/net8.0/SportsBook.deps.json
+/Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook/bin/Debug/net8.0/SportsBook.dll
+/Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook/bin/Debug/net8.0/SportsBook.pdb
+/Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook/obj/Debug/net8.0/SportsBook.GeneratedMSBuildEditorConfig.editorconfig
+/Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook/obj/Debug/net8.0/SportsBook.AssemblyInfoInputs.cache
+/Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook/obj/Debug/net8.0/SportsBook.AssemblyInfo.cs
+/Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook/obj/Debug/net8.0/SportsBook.csproj.CoreCompileInputs.cache
+/Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook/obj/Debug/net8.0/SportsBook.dll
+/Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook/obj/Debug/net8.0/refint/SportsBook.dll
+/Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook/obj/Debug/net8.0/SportsBook.pdb
+/Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook/obj/Debug/net8.0/ref/SportsBook.dll
