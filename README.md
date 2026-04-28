@@ -1,0 +1,96 @@
+# Bet Slip + Settlement Engine
+
+Goal: Mini sportsbook client
+
+Core functionality:
+- Create bets (moneyline, spread, over/under)
+show existing BookOdds
+filter existing BookOdds (optional)
+Validate selections -- BetValidator
+Create a bet from BookOdds
+Subtract amount from bankroll
+Add Bet to BetSlip
+Show BetSlip
+Show History
+
+- Validate betting rules
+event is not settled, 
+event hasnt happened yet, 
+stake is more than min and less than max, 
+stake is less than bankroll
+no duplicates on same betslip
+
+
+- Combine bets into parlays
+validateParlay
+Group Bets into Betslips
+
+- Calculate payouts from odds
+
+- Settle bets based on game outcomes
+user wallet 
+
+- Track bankroll
+view wallet
+
+- Maintain betting history
+view betting history
+
+## OOD
+
+User
+- has_one: wallet
+- first_name
+- last_name
+- bet_history: has_many betslips
+- username
+- password
+
+Wallet
+- bankroll
+- place_bet => copy BookOdds => Bet and adds to BetSlip
+
+BookOdds
+- current_odds
+- has_one: Event
+- has_one: Market
+- minimum_amount
+- maximum_amount
+
+Bet
+- has_one: Event
+- has_one: Market
+- selection: team or over/under depending on bet type
+- stake: amount of money put in from user
+- odds: 
+- status: (pending/won/lost)
+- payout: dollar amount
+
+BetSlip
+- has_many: bets
+- parlayed: boolean -- should payout occur only if all bets hit
+
+Event 
+- home_team
+- opposing_team
+- settled: boolean -> have all bets been paid out from this event
+
+Market (Moneyline/Spread/Total)
+
+SettlementEngine
+- pay_out
+- update_bet_status
+
+ValidationService
+- BookOdds
+- Wallet
+- BetSlip
+- isValidBet => 
+event is not settled, 
+event hasnt happened yet, 
+stake is more than min and less than max, 
+stake is less than bankroll
+no duplicates on same betslip
+- isValidParlay
+no duplicate selections
+no mutually exclusive events
