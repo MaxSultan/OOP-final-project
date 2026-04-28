@@ -1,0 +1,1 @@
+public enum Division { North, South, East, West }

@@ -4,6 +4,10 @@ Goal: Mini sportsbook client
 
 Core functionality:
 - Create bets (moneyline, spread, over/under)
+List of 32 NFL Teams 
+Schedule of 1 week of upcoming games
+Bets for each upcoming game
+
 show existing BookOdds
 filter existing BookOdds (optional)
 Validate selections -- BetValidator
