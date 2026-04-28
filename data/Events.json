@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "week": 1,
+    "season": 2027,
+    "homeTeam": "KC",
+    "awayTeam": "BUF",
+    "gameDate": "2027-09-09T20:20:00",
+    "status": "Scheduled"
+  },
+  {
+    "id": 2,
+    "week": 1,
+    "season": 2027,
+    "homeTeam": "PHI",
+    "awayTeam": "DAL",
+    "gameDate": "2027-09-10T20:15:00",
+    "status": "Scheduled"
+  },
+  {
+    "id": 3,
+    "week": 1,
+    "season": 2027,
+    "homeTeam": "BAL",
+    "awayTeam": "PIT",
+    "gameDate": "2027-09-12T13:00:00",
+    "status": "Scheduled"
+  },
+  {
+    "id": 4,
+    "week": 1,
+    "season": 2027,
+    "homeTeam": "CIN",
+    "awayTeam": "CLE",
+    "gameDate": "2027-09-12T13:00:00",
+    "status": "Scheduled"
+  },
+  {
+    "id": 5,
+    "week": 1,
+    "season": 2027,
+    "homeTeam": "MIA",
+    "awayTeam": "NE",
+    "gameDate": "2027-09-12T13:00:00",
+    "status": "Scheduled"
+  },
+  {
+    "id": 6,
+    "week": 1,
+    "season": 2027,
+    "homeTeam": "HOU",
+    "awayTeam": "IND",
+    "gameDate": "2027-09-12T13:00:00",
+    "status": "Scheduled"
+  },
+  {
+    "id": 7,
+    "week": 1,
+    "season": 2027,
+    "homeTeam": "JAX",
+    "awayTeam": "TEN",
+    "gameDate": "2027-09-12T13:00:00",
+    "status": "Scheduled"
+  },
+  {
+    "id": 8,
+    "week": 1,
+    "season": 2027,
+    "homeTeam": "MIN",
+    "awayTeam": "GB",
+    "gameDate": "2027-09-12T13:00:00",
+    "status": "Scheduled"
+  },
+  {
+    "id": 9,
+    "week": 1,
+    "season": 2027,
+    "homeTeam": "DET",
+    "awayTeam": "CHI",
+    "gameDate": "2027-09-12T13:00:00",
+    "status": "Scheduled"
+  },
+  {
+    "id": 10,
+    "week": 1,
+    "season": 2027,
+    "homeTeam": "ATL",
+    "awayTeam": "NO",
+    "gameDate": "2027-09-12T13:00:00",
+    "status": "Scheduled"
+  },
+  {
+    "id": 11,
+    "week": 1,
+    "season": 2027,
+    "homeTeam": "TB",
+    "awayTeam": "CAR",
+    "gameDate": "2027-09-12T16:05:00",
+    "status": "Scheduled"
+  },
+  {
+    "id": 12,
+    "week": 1,
+    "season": 2027,
+    "homeTeam": "LAR",
+    "awayTeam": "SF",
+    "gameDate": "2027-09-12T16:25:00",
+    "status": "Scheduled"
+  },
+  {
+    "id": 13,
+    "week": 1,
+    "season": 2027,
+    "homeTeam": "SEA",
+    "awayTeam": "ARI",
+    "gameDate": "2027-09-12T16:25:00",
+    "status": "Scheduled"
+  },
+  {
+    "id": 14,
+    "week": 1,
+    "season": 2027,
+    "homeTeam": "LAC",
+    "awayTeam": "LV",
+    "gameDate": "2027-09-12T16:25:00",
+    "status": "Scheduled"
+  },
+  {
+    "id": 15,
+    "week": 1,
+    "season": 2027,
+    "homeTeam": "WAS",
+    "awayTeam": "NYG",
+    "gameDate": "2027-09-12T20:20:00",
+    "status": "Scheduled"
+  },
+  {
+    "id": 16,
+    "week": 1,
+    "season": 2027,
+    "homeTeam": "DEN",
+    "awayTeam": "NYJ",
+    "gameDate": "2027-09-13T20:15:00",
+    "status": "Scheduled"
+  }
+]

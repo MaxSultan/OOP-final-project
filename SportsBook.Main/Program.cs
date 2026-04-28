@@ -28,11 +28,27 @@ static void Main()
         return Teams;
     }
     List<Team> Teams = CreateTeams();
-    foreach(var team in Teams)
-        Console.WriteLine(team.Name);
     // create Teams Objects
     // Load Events JSON
     // Create Events JSON
+    string EventsDataPath = "./data/Events.json";
+    string JsonEvents = File.Exists(EventsDataPath) ? File.ReadAllText(EventsDataPath) : "[]";
+    List<Event> Events = [];
+    JsonArray events = (JsonArray)JsonNode.Parse(JsonEvents);
+
+        foreach(var e in events)
+            Events.Add(
+                new Event(
+                    id: (int)e["id"], 
+                    homeTeam: (from team in Teams where team.Abbreviation == (string)e["homeTeam"] select team).First(), 
+                    awayTeam: (from team in Teams where team.Abbreviation == (string)e["awayTeam"] select team).First(), 
+                    season: (int)e["season"], 
+                    gameDate: (DateTime)e["gameDate"]
+                )
+            );
+
+    foreach(var e in Events)
+        Console.WriteLine($"{e.HomeTeam.Name} vs {e.AwayTeam.Name} on {e.GameDate}");
     // For each Event -> Market Type combination Create a BookOdds
 
     // Show all BookOdds
