@@ -1,3 +1,450 @@
 [
-    
+  {
+    "gameId": 1,
+    "markets": [
+      {
+        "marketType": "Moneyline",
+        "selections": [
+          { "team": "KC", "odds": -145 },
+          { "team": "BUF", "odds": 125 }
+        ]
+      },
+      {
+        "marketType": "Spread",
+        "line": -3.5,
+        "selections": [
+          { "team": "KC", "odds": -110 },
+          { "team": "BUF", "odds": -110 }
+        ]
+      },
+      {
+        "marketType": "Total",
+        "line": 48.5,
+        "selections": [
+          { "side": "Over", "odds": -110 },
+          { "side": "Under", "odds": -110 }
+        ]
+      }
+    ]
+  },
+  {
+    "gameId": 2,
+    "markets": [
+      {
+        "marketType": "Moneyline",
+        "selections": [
+          { "team": "PHI", "odds": -120 },
+          { "team": "DAL", "odds": 100 }
+        ]
+      },
+      {
+        "marketType": "Spread",
+        "line": -2.5,
+        "selections": [
+          { "team": "PHI", "odds": -110 },
+          { "team": "DAL", "odds": -110 }
+        ]
+      },
+      {
+        "marketType": "Total",
+        "line": 46.5,
+        "selections": [
+          { "side": "Over", "odds": -110 },
+          { "side": "Under", "odds": -110 }
+        ]
+      }
+    ]
+  },
+  {
+    "gameId": 3,
+    "markets": [
+      {
+        "marketType": "Moneyline",
+        "selections": [
+          { "team": "BAL", "odds": -160 },
+          { "team": "PIT", "odds": 140 }
+        ]
+      },
+      {
+        "marketType": "Spread",
+        "line": -4.5,
+        "selections": [
+          { "team": "BAL", "odds": -110 },
+          { "team": "PIT", "odds": -110 }
+        ]
+      },
+      {
+        "marketType": "Total",
+        "line": 42.5,
+        "selections": [
+          { "side": "Over", "odds": -105 },
+          { "side": "Under", "odds": -115 }
+        ]
+      }
+    ]
+  },
+  {
+    "gameId": 4,
+    "markets": [
+      {
+        "marketType": "Moneyline",
+        "selections": [
+          { "team": "CIN", "odds": -135 },
+          { "team": "CLE", "odds": 115 }
+        ]
+      },
+      {
+        "marketType": "Spread",
+        "line": -3.0,
+        "selections": [
+          { "team": "CIN", "odds": -110 },
+          { "team": "CLE", "odds": -110 }
+        ]
+      },
+      {
+        "marketType": "Total",
+        "line": 44.5,
+        "selections": [
+          { "side": "Over", "odds": -110 },
+          { "side": "Under", "odds": -110 }
+        ]
+      }
+    ]
+  },
+  {
+    "gameId": 5,
+    "markets": [
+      {
+        "marketType": "Moneyline",
+        "selections": [
+          { "team": "MIA", "odds": -150 },
+          { "team": "NE", "odds": 130 }
+        ]
+      },
+      {
+        "marketType": "Spread",
+        "line": -4.0,
+        "selections": [
+          { "team": "MIA", "odds": -110 },
+          { "team": "NE", "odds": -110 }
+        ]
+      },
+      {
+        "marketType": "Total",
+        "line": 46.0,
+        "selections": [
+          { "side": "Over", "odds": -108 },
+          { "side": "Under", "odds": -112 }
+        ]
+      }
+    ]
+  },
+  {
+    "gameId": 6,
+    "markets": [
+      {
+        "marketType": "Moneyline",
+        "selections": [
+          { "team": "HOU", "odds": -120 },
+          { "team": "IND", "odds": 100 }
+        ]
+      },
+      {
+        "marketType": "Spread",
+        "line": -2.5,
+        "selections": [
+          { "team": "HOU", "odds": -110 },
+          { "team": "IND", "odds": -110 }
+        ]
+      },
+      {
+        "marketType": "Total",
+        "line": 45.5,
+        "selections": [
+          { "side": "Over", "odds": -110 },
+          { "side": "Under", "odds": -110 }
+        ]
+      }
+    ]
+  },
+  {
+    "gameId": 7,
+    "markets": [
+      {
+        "marketType": "Moneyline",
+        "selections": [
+          { "team": "JAX", "odds": -110 },
+          { "team": "TEN", "odds": -110 }
+        ]
+      },
+      {
+        "marketType": "Spread",
+        "line": -1.5,
+        "selections": [
+          { "team": "JAX", "odds": -105 },
+          { "team": "TEN", "odds": -115 }
+        ]
+      },
+      {
+        "marketType": "Total",
+        "line": 43.0,
+        "selections": [
+          { "side": "Over", "odds": -110 },
+          { "side": "Under", "odds": -110 }
+        ]
+      }
+    ]
+  },
+  {
+    "gameId": 8,
+    "markets": [
+      {
+        "marketType": "Moneyline",
+        "selections": [
+          { "team": "MIN", "odds": -140 },
+          { "team": "GB", "odds": 120 }
+        ]
+      },
+      {
+        "marketType": "Spread",
+        "line": -3.5,
+        "selections": [
+          { "team": "MIN", "odds": -110 },
+          { "team": "GB", "odds": -110 }
+        ]
+      },
+      {
+        "marketType": "Total",
+        "line": 47.5,
+        "selections": [
+          { "side": "Over", "odds": -110 },
+          { "side": "Under", "odds": -110 }
+        ]
+      }
+    ]
+  },
+  {
+    "gameId": 9,
+    "markets": [
+      {
+        "marketType": "Moneyline",
+        "selections": [
+          { "team": "DET", "odds": -130 },
+          { "team": "CHI", "odds": 110 }
+        ]
+      },
+      {
+        "marketType": "Spread",
+        "line": -2.5,
+        "selections": [
+          { "team": "DET", "odds": -110 },
+          { "team": "CHI", "odds": -110 }
+        ]
+      },
+      {
+        "marketType": "Total",
+        "line": 45.0,
+        "selections": [
+          { "side": "Over", "odds": -110 },
+          { "side": "Under", "odds": -110 }
+        ]
+      }
+    ]
+  },
+  {
+    "gameId": 10,
+    "markets": [
+      {
+        "marketType": "Moneyline",
+        "selections": [
+          { "team": "ATL", "odds": -115 },
+          { "team": "NO", "odds": -105 }
+        ]
+      },
+      {
+        "marketType": "Spread",
+        "line": -1.0,
+        "selections": [
+          { "team": "ATL", "odds": -110 },
+          { "team": "NO", "odds": -110 }
+        ]
+      },
+      {
+        "marketType": "Total",
+        "line": 44.0,
+        "selections": [
+          { "side": "Over", "odds": -110 },
+          { "side": "Under", "odds": -110 }
+        ]
+      }
+    ]
+  },
+  {
+    "gameId": 11,
+    "markets": [
+      {
+        "marketType": "Moneyline",
+        "selections": [
+          { "team": "TB", "odds": -125 },
+          { "team": "CAR", "odds": 105 }
+        ]
+      },
+      {
+        "marketType": "Spread",
+        "line": -2.5,
+        "selections": [
+          { "team": "TB", "odds": -110 },
+          { "team": "CAR", "odds": -110 }
+        ]
+      },
+      {
+        "marketType": "Total",
+        "line": 43.5,
+        "selections": [
+          { "side": "Over", "odds": -110 },
+          { "side": "Under", "odds": -110 }
+        ]
+      }
+    ]
+  },
+  {
+    "gameId": 12,
+    "markets": [
+      {
+        "marketType": "Moneyline",
+        "selections": [
+          { "team": "LAR", "odds": -150 },
+          { "team": "SF", "odds": 130 }
+        ]
+      },
+      {
+        "marketType": "Spread",
+        "line": -3.5,
+        "selections": [
+          { "team": "LAR", "odds": -110 },
+          { "team": "SF", "odds": -110 }
+        ]
+      },
+      {
+        "marketType": "Total",
+        "line": 48.0,
+        "selections": [
+          { "side": "Over", "odds": -110 },
+          { "side": "Under", "odds": -110 }
+        ]
+      }
+    ]
+  },
+  {
+    "gameId": 13,
+    "markets": [
+      {
+        "marketType": "Moneyline",
+        "selections": [
+          { "team": "SEA", "odds": -140 },
+          { "team": "ARI", "odds": 120 }
+        ]
+      },
+      {
+        "marketType": "Spread",
+        "line": -3.0,
+        "selections": [
+          { "team": "SEA", "odds": -110 },
+          { "team": "ARI", "odds": -110 }
+        ]
+      },
+      {
+        "marketType": "Total",
+        "line": 46.5,
+        "selections": [
+          { "side": "Over", "odds": -110 },
+          { "side": "Under", "odds": -110 }
+        ]
+      }
+    ]
+  },
+  {
+    "gameId": 14,
+    "markets": [
+      {
+        "marketType": "Moneyline",
+        "selections": [
+          { "team": "LAC", "odds": -130 },
+          { "team": "LV", "odds": 110 }
+        ]
+      },
+      {
+        "marketType": "Spread",
+        "line": -2.5,
+        "selections": [
+          { "team": "LAC", "odds": -110 },
+          { "team": "LV", "odds": -110 }
+        ]
+      },
+      {
+        "marketType": "Total",
+        "line": 47.0,
+        "selections": [
+          { "side": "Over", "odds": -110 },
+          { "side": "Under", "odds": -110 }
+        ]
+      }
+    ]
+  },
+  {
+    "gameId": 15,
+    "markets": [
+      {
+        "marketType": "Moneyline",
+        "selections": [
+          { "team": "WAS", "odds": -115 },
+          { "team": "NYG", "odds": -105 }
+        ]
+      },
+      {
+        "marketType": "Spread",
+        "line": -1.5,
+        "selections": [
+          { "team": "WAS", "odds": -110 },
+          { "team": "NYG", "odds": -110 }
+        ]
+      },
+      {
+        "marketType": "Total",
+        "line": 43.5,
+        "selections": [
+          { "side": "Over", "odds": -110 },
+          { "side": "Under", "odds": -110 }
+        ]
+      }
+    ]
+  },
+  {
+    "gameId": 16,
+    "markets": [
+      {
+        "marketType": "Moneyline",
+        "selections": [
+          { "team": "DEN", "odds": -135 },
+          { "team": "NYJ", "odds": 115 }
+        ]
+      },
+      {
+        "marketType": "Spread",
+        "line": -3.0,
+        "selections": [
+          { "team": "DEN", "odds": -110 },
+          { "team": "NYJ", "odds": -110 }
+        ]
+      },
+      {
+        "marketType": "Total",
+        "line": 44.5,
+        "selections": [
+          { "side": "Over", "odds": -110 },
+          { "side": "Under", "odds": -110 }
+        ]
+      }
+    ]
+  }
 ]

@@ -1,10 +1,10 @@
 public class Event
 {
-    public Team HomeTeam;
-    public Team AwayTeam;
-    public DateTime GameDate;
+    public Team HomeTeam {get; private set;}
+    public Team AwayTeam {get; private set;}
+    public DateTime GameDate {get; private set;}
     int Season;
-    int ID;
+    public int ID {get; private set;}
 
     public Event(Team homeTeam, Team awayTeam, DateTime gameDate, int season, int id)
     {

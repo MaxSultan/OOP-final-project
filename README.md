@@ -58,8 +58,12 @@ BookOdds
 - current_odds
 - has_one: Event
 - has_one: Market
-- minimum_amount
-- maximum_amount
+- has_many Selections
+
+Selection
+- Team/Side
+- Odds
+
 
 Bet
 - has_one: Event
@@ -92,7 +96,6 @@ ValidationService
 - isValidBet => 
 event is not settled, 
 event hasnt happened yet, 
-stake is more than min and less than max, 
 stake is less than bankroll
 no duplicates on same betslip
 - isValidParlay

@@ -4,7 +4,7 @@ public class Team
     string City;
     string State;
     int ID;
-    public string Abbreviation;
+    public string Abbreviation {get; private set;}
     Division Division;
     Conference Conference;
 

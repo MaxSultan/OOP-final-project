@@ -1,1 +1,1 @@
-public enum Market { MoneyLine, Spread, Total }
+public enum Market { Moneyline, Spread, Total }
