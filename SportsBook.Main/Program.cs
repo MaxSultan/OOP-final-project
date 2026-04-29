@@ -15,11 +15,11 @@ static void Main()
     List<Event> Events = SportsBookData.LoadEvents(Teams);
     List<BookOdds> BookOdds = SportsBookData.LoadBookOdds(teams: Teams, events: Events);    
     Dictionary<string, Action> signedInOptions = new Dictionary<string, Action>{
-            {"View upcoming games/odds", () => DisplayMenu.ShowBets(BookOdds)}, 
+            {"View upcoming games/odds", () => DisplayMenu.ShowBets((from bo in BookOdds where bo.Event.Settled == false select bo).Cast<BookOdds>().ToList())}, 
             {"Show My Profile", () => currentUser.ShowProfile()},
             {"Place a bet", () => currentUser.PlaceBet(BookOdds)},
             {"Deposit money", () => currentUser.MakeDeposit()},
-            {"Trigger game finish event", () => {}},
+            {"Trigger game finish event", () => DisplayMenu.HandleTriggerEventEnd(Events)},
             {"View betting history and betslip", () => currentUser.ShowBetHistory()}
     };
 
@@ -52,6 +52,8 @@ public static class DisplayMenu
         }
     }
     public static void ShowBets(List<BookOdds> availableBets){
+        Console.Clear();
+
         for(int i = 0; i < availableBets.Count(); i++)
             availableBets[i].PrintOdds();
     }
@@ -70,6 +72,22 @@ public static class DisplayMenu
                options.ElementAt(parsedKey).Value?.Invoke();
             }
         } else Console.WriteLine("There was a problem with your input");
+    }
+    
+    public static void ShowGames(List<Event> games){
+        Console.Clear();
+        foreach(var game in from g in games where g.Settled == false select g)
+            Console.WriteLine(game);
+        int gameSelectionID = InputValidator.GetTypedInput<int>("Select an ID of the game you wish to simulate");
+        IEnumerable<Event> selectedGame = from game in games where game.ID == gameSelectionID select game;
+        if(selectedGame.Any()){
+            selectedGame.First().GamePlayed();
+        } else {
+            Console.WriteLine("Not a valid selection");
+        }
+    }
+    public static void HandleTriggerEventEnd(List<Event> games){
+        ShowGames(games);
     }
 }
 
@@ -137,15 +155,21 @@ public static class SportsBookData
                         game: Game,
                         market: MarketType, 
                         line: line,
-                        selections: MarketType != Market.Total ? 
-                        [
-                            new TeamSelection(team: (from team in teams where team.Abbreviation == (string)market["selections"][0]["team"] select team).First(), odds: (int)market["selections"][0]["odds"]),
-                            new TeamSelection(team: (from team in teams where team.Abbreviation == (string)market["selections"][1]["team"] select team).First(), odds: (int)market["selections"][1]["odds"]),
-                        ] : 
-                        [
-                            new TotalSelection(odds: (int)market["selections"][0]["odds"], side: (TotalSelectionSideType)Enum.Parse(typeof(TotalSelectionSideType), (string)market["selections"][0]["side"])), 
-                            new TotalSelection(odds: (int)market["selections"][1]["odds"], side: (TotalSelectionSideType)Enum.Parse(typeof(TotalSelectionSideType), (string)market["selections"][1]["side"]))
-                        ]
+                        selections: MarketType switch {
+                            Market.Total => [
+                                new TotalSelection(odds: (int)market["selections"][0]["odds"], side: (TotalSelectionSideType)Enum.Parse(typeof(TotalSelectionSideType), (string)market["selections"][0]["side"])), 
+                                new TotalSelection(odds: (int)market["selections"][1]["odds"], side: (TotalSelectionSideType)Enum.Parse(typeof(TotalSelectionSideType), (string)market["selections"][1]["side"]))
+                            ],
+                            Market.Moneyline => [
+                                new MoneylineSelection(team: (from team in teams where team.Abbreviation == (string)market["selections"][0]["team"] select team).First(), odds: (int)market["selections"][0]["odds"]),
+                                new MoneylineSelection(team: (from team in teams where team.Abbreviation == (string)market["selections"][1]["team"] select team).First(), odds: (int)market["selections"][1]["odds"]),
+                            ],
+                            Market.Spread => [
+                                new SpreadSelection(team: (from team in teams where team.Abbreviation == (string)market["selections"][0]["team"] select team).First(), odds: (int)market["selections"][0]["odds"], line: (decimal)market["selections"][0]["line"]),
+                                new SpreadSelection(team: (from team in teams where team.Abbreviation == (string)market["selections"][1]["team"] select team).First(), odds: (int)market["selections"][1]["odds"], line: (decimal)market["selections"][1]["line"]),
+                            ],
+                            _ => []
+                        }             
                     )
                 );
             }

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SportsBook")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9e4d28afb8eef113122c39f245a2ee08f9180ae8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fac3689b15c91319b2f437a7a172874e3b6c6afb")]
 [assembly: System.Reflection.AssemblyProductAttribute("SportsBook")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SportsBook")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

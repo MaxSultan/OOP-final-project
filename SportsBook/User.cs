@@ -17,7 +17,7 @@ public class User
     public void ShowProfile()
     {
         Console.Clear();
-        Console.WriteLine($"Welcome {FirstName} {LastName}\nCurrent balance: ${Wallet.Bankroll}\nActive Bets: {BetSlip.Bets.Count()}");
+        Console.WriteLine($"Welcome {FirstName} {LastName}\nCurrent balance: {Wallet.Bankroll.ToString("C")}\nActive Bets: {BetSlip.Bets.Count()}");
     }
 
     public void MakeDeposit()
@@ -39,6 +39,7 @@ public class User
 
     public void PlaceBet(List<BookOdds> availableBets)
     {
+        Console.Clear();
         int betID = InputValidator.GetTypedInput<int>("Enter the ID of the Bet you would like to place: ");
         BookOdds selectedBet = (from availableBet in availableBets where availableBet.ID == betID select availableBet).FirstOrDefault();
         if (selectedBet != null)
@@ -63,8 +64,7 @@ public class User
                 // confirmation message?
 
                 Wallet.PlaceBet(stake);
-                BetSlip.AddBet(
-                    new Bet(
+                Bet newBet = new Bet(
                         game: selectedBet.Event, 
                         market: selectedBet.Market,
                         selection: selection,
@@ -72,8 +72,9 @@ public class User
                         odds: selection.Odds,
                         bookOdds: selectedBet,
                         line: selectedBet.Line
-                    )
-                );
+                    );
+                Wallet.AddBetListner(newBet);
+                BetSlip.AddBet(newBet);
             } else {
                 Console.WriteLine("There was an issue placing your bet");
             }
@@ -86,6 +87,7 @@ public class User
     }
 
     public void ShowBetHistory(){
+        Console.Clear();
         Console.WriteLine("\n");
         if(BetSlip.Bets.Count() == 0){
             Console.WriteLine("No bet history");

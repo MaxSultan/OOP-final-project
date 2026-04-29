@@ -24,14 +24,17 @@ public class BookOdds
 
     public void PrintOdds()
     {
-        Console.WriteLine($"{ID}: Market: {Market}");
+        Console.WriteLine($"ID: {ID}\nMarket: {Market}");
         if(Market != Market.Moneyline) Console.WriteLine($"Line: {Line}");
         foreach(Selection selection in Selections){
             string option = "";
-            if(selection.GetType() == typeof(TeamSelection)){
-                option = (selection as TeamSelection).Team.Abbreviation;
+            if(selection.GetType() == typeof(MoneylineSelection)){
+                option = (selection as MoneylineSelection).Team.Abbreviation;
             } else if (selection.GetType() == typeof(TotalSelection)){
                 option = (selection as TotalSelection).Side.ToString();
+            } else if (selection.GetType() == typeof(SpreadSelection))
+            {
+                option = $"{(selection as SpreadSelection).Team.Abbreviation}, line {(selection as SpreadSelection).Line}";
             }
             Console.WriteLine($"{option}, odds: {selection.Odds} ");
         }
