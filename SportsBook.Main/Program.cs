@@ -9,17 +9,18 @@ using SportsBook;
 static void Main()
 {
     Wallet wallet = new Wallet((decimal)1000);
-    User currentUser = new User(wallet, "Max", "Sultan");
+    BetSlip betSlip = new BetSlip();
+    User currentUser = new User(wallet, firstName: "Max", lastName: "Sultan", betSlip);
     List<Team> Teams = SportsBookData.LoadTeams();
     List<Event> Events = SportsBookData.LoadEvents(Teams);
     List<BookOdds> BookOdds = SportsBookData.LoadBookOdds(teams: Teams, events: Events);    
     Dictionary<string, Action> signedInOptions = new Dictionary<string, Action>{
             {"View upcoming games/odds", () => DisplayMenu.ShowBets(BookOdds)}, 
             {"Show My Profile", () => currentUser.ShowProfile()},
-            {"Place a bet", () => {}},
+            {"Place a bet", () => currentUser.PlaceBet(BookOdds)},
             {"Deposit money", () => currentUser.MakeDeposit()},
             {"Trigger game finish event", () => {}},
-            {"View betting history and betslip", () => {}}
+            {"View betting history and betslip", () => currentUser.ShowBetHistory()}
     };
 
     DisplayMenu.DisplayGreeting();
@@ -52,7 +53,7 @@ public static class DisplayMenu
     }
     public static void ShowBets(List<BookOdds> availableBets){
         for(int i = 0; i < availableBets.Count(); i++)
-            availableBets[i].PrintOdds(i);
+            availableBets[i].PrintOdds();
     }
     public static void GetUserMenuSelection(Dictionary<string, Action> options, ref bool KeepGoing){
         ConsoleKeyInfo input = Console.ReadKey();
@@ -132,6 +133,7 @@ public static class SportsBookData
                 decimal? line = market?["line"] != null ? (decimal)market["line"] : null;
                 SportsBookBets.Add(
                     new BookOdds(
+                        id: (int)market["id"],
                         game: Game,
                         market: MarketType, 
                         line: line,

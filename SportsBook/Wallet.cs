@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+namespace SportsBook;
 
 public class Wallet
 {
@@ -13,10 +13,8 @@ public class Wallet
         Bankroll += deposit;
     }
 
-    // public PlaceBet(BookOdds bookOdds, Validator vaidator, BetSlip slip)
-    // {
-    //     // is this bet valid?
-    //     // subtract amount from bankroll
-    //     // add bet to betslip
-    // }
+    public void PlaceBet(decimal stake)
+    {
+       Bankroll -= stake;
+    }
 }

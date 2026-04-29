@@ -20,7 +20,6 @@ Show History
 - Validate betting rules
 event is not settled, 
 event hasnt happened yet, 
-stake is more than min and less than max, 
 stake is less than bankroll
 no duplicates on same betslip
 
@@ -94,7 +93,7 @@ ValidationService
 - BetSlip
 - isValidBet => 
 event is not settled, 
-event hasnt happened yet, 
+event hasnt happened yet, (this will be hard to simulate -- lets postpone) 
 stake is less than bankroll
 no duplicates on same betslip
 - isValidParlay
@@ -113,3 +112,19 @@ Create Simulation
 
 # Todos
 add user sign in so its dynamic
+Format dollar amounts
+
+
+# Categories of problems we solved
+Matching user input to a list of predefined actions
+Validating input for dynamic types
+
+
+# Manual tests
+
+as a user i can view available bets
+as a user i can place a Total bet
+as a user i can place a Moneyline bet
+as a user i can place a Spread bet
+as a user i can view my profile
+as a user I can view my bet history

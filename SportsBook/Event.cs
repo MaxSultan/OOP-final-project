@@ -1,3 +1,4 @@
+namespace SportsBook;
 public class Event
 {
     public Team HomeTeam {get; private set;}
@@ -6,6 +7,8 @@ public class Event
     int Season;
     public int ID {get; private set;}
 
+    public bool Settled {get; private set;}
+
     public Event(Team homeTeam, Team awayTeam, DateTime gameDate, int season, int id)
     {
         HomeTeam = homeTeam;
@@ -13,5 +16,6 @@ public class Event
         GameDate = gameDate;
         Season = season;
         ID = id;
+        Settled = false;
     }
 }

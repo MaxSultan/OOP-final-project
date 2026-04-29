@@ -1,16 +1,17 @@
-﻿using System.ComponentModel.Design;
-
-namespace SportsBook;
+﻿namespace SportsBook;
 
 public class BookOdds
 {
-    Event Event;
+    public Event Event {private set; get;}
     public Market Market {private set; get;}
-    decimal? Line;
+    public decimal? Line {private set; get;}
     public Selection[] Selections {private set; get;} = new Selection[2]; 
 
-    public BookOdds(Event game, Market market, decimal? line, Selection[] selections)
+    public int ID {private set; get;}
+
+    public BookOdds(Event game, Market market, decimal? line, Selection[] selections, int id)
     {
+        ID = id;
         Event = game;
         Market = market;
         if(Market != Market.Moneyline && line != null)
@@ -21,9 +22,10 @@ public class BookOdds
         Selections[1] = selections[1];
     }
 
-    public void PrintOdds(int index)
+    public void PrintOdds()
     {
-        Console.WriteLine($"{index}: Market: {Market}");
+        Console.WriteLine($"{ID}: Market: {Market}");
+        if(Market != Market.Moneyline) Console.WriteLine($"Line: {Line}");
         foreach(Selection selection in Selections){
             string option = "";
             if(selection.GetType() == typeof(TeamSelection)){
