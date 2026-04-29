@@ -11,7 +11,7 @@ Bets for each upcoming game
 show existing BookOdds
 filter existing BookOdds (optional)
 Validate selections -- BetValidator
-Create a bet from BookOdds
+Create a bet from BookOdds -- create a User, Wallet, 
 Subtract amount from bankroll
 Add Bet to BetSlip
 Show BetSlip
@@ -64,7 +64,6 @@ Selection
 - Team/Side
 - Odds
 
-
 Bet
 - has_one: Event
 - has_one: Market
@@ -101,3 +100,16 @@ no duplicates on same betslip
 - isValidParlay
 no duplicate selections
 no mutually exclusive events
+
+
+# Views
+
+Book Odds collection
+User Details
+Create Bet
+View BetSlip
+Create Simulation
+
+
+# Todos
+add user sign in so its dynamic

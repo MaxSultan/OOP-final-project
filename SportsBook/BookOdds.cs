@@ -23,7 +23,7 @@ public class BookOdds
 
     public void PrintOdds(int index)
     {
-        Console.WriteLine($"{index}: Bet Market: {Market}");
+        Console.WriteLine($"{index}: Market: {Market}");
         foreach(Selection selection in Selections){
             string option = "";
             if(selection.GetType() == typeof(TeamSelection)){

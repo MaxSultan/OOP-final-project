@@ -1,20 +1,76 @@
-﻿using System.ComponentModel.Design;
+﻿using System.Collections.Specialized;
+using System.ComponentModel.Design;
 using System.IO;
+using System.Reflection.Metadata;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using SportsBook;
 
 static void Main()
 {
-    
+    Wallet wallet = new Wallet((decimal)1000);
+    User currentUser = new User(wallet, "Max", "Sultan");
     List<Team> Teams = SportsBookData.LoadTeams();
     List<Event> Events = SportsBookData.LoadEvents(Teams);
-    List<BookOdds> BookOdds = SportsBookData.LoadBookOdds(teams: Teams, events: Events);
-    for(int i = 0; i < BookOdds.Count(); i++)
-        BookOdds[i].PrintOdds(i);
+    List<BookOdds> BookOdds = SportsBookData.LoadBookOdds(teams: Teams, events: Events);    
+    Dictionary<string, Action> signedInOptions = new Dictionary<string, Action>{
+            {"View upcoming games/odds", () => DisplayMenu.ShowBets(BookOdds)}, 
+            {"Show My Profile", () => currentUser.ShowProfile()},
+            {"Place a bet", () => {}},
+            {"Deposit money", () => currentUser.MakeDeposit()},
+            {"Trigger game finish event", () => {}},
+            {"View betting history and betslip", () => {}}
+    };
+
+    DisplayMenu.DisplayGreeting();
+    bool KeepGoing = true;
+    while (KeepGoing){
+        DisplayMenu.ShowMenu(signedInOptions);
+        DisplayMenu.GetUserMenuSelection(signedInOptions, ref KeepGoing);
+    }
 }
 
 Main();
+
+public static class DisplayMenu
+{
+    public static void DisplayGreeting()
+    {
+        Console.Clear();
+        Console.WriteLine("==============================");
+        Console.WriteLine("   Welcome to Sportsbook      ");
+        Console.WriteLine("==============================");
+    }
+    public static void ShowMenu(Dictionary<string, Action> options)
+    {
+        for (int i = 0; i < options.Count; i++)
+        {
+            // if there are ordering problems its cause you're indexing into a dictionary
+            var entry = options.ElementAt(i);
+            Console.WriteLine($"{i} - {entry.Key}");
+        }
+    }
+    public static void ShowBets(List<BookOdds> availableBets){
+        for(int i = 0; i < availableBets.Count(); i++)
+            availableBets[i].PrintOdds(i);
+    }
+    public static void GetUserMenuSelection(Dictionary<string, Action> options, ref bool KeepGoing){
+        ConsoleKeyInfo input = Console.ReadKey();
+        if(input.Key == ConsoleKey.Escape){
+            KeepGoing = false;
+            return;
+        }
+        if (char.IsDigit(input.KeyChar))
+        {
+            int parsedKey = input.KeyChar - '0';
+            if (parsedKey > options.Count || parsedKey < 0) Console.WriteLine("Your input did not match a valid option");    
+            else
+            {
+               options.ElementAt(parsedKey).Value?.Invoke();
+            }
+        } else Console.WriteLine("There was a problem with your input");
+    }
+}
 
 public static class SportsBookData
 {
