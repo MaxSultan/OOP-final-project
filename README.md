@@ -70,11 +70,11 @@ no duplicates on same betslip
 
 
 ## Presentation Layer
-Book Odds collection
-User Details
-Create Bet
-View BetSlip
-Create Simulation
+- Book Odds collection
+- User Details
+- Create Bet
+- View BetSlip
+- Create Simulation
 
 ## What we would do if we had more time
 - add user sign in so its dynamic
@@ -88,6 +88,12 @@ Create Simulation
 - Validating input for dynamic types
 - Subscribing to Events in Wallets
 
+## Challenges I faced
+- High coupling in OOP
+- getting events to work correctly
+- inheritance with Selection being the wrong design choice
+- Bet design is flawed (Line exists on the bet object, but is only used in totals, line in spread is related to the selection)
+
 # C# Features used
 - Events subscriptions and IDisposable Implementation
 - Inheritance
@@ -99,18 +105,18 @@ Create Simulation
 - classes, static classes, interface implementation, records
 
 ## Manual tests
-- [] as a user i can view available bets
-- [] as a user i can view my profile
-- [] as a user i can place a Total bet
-- [] as a user i can place a Moneyline bet
-- [] as a user i can place a Spread bet
-- [] as a user i cannot place a a bet more than my bankroll
-- [] as a user i cannot place the same bet twice
-- [] as a user i cannon place a bet on a settled event
-- [] as a user I can view my bet history
-    - bets that havent settled should show projected winnings
-    - losing bets should show negative payout in red
-    - winning bets should show payout in green
+- [ ] As a user i can view available bets
+- [ ] As a user i can view my profile
+- [ ] As a user i can place a Total bet
+- [ ] As a user i can place a Moneyline bet
+- [ ] As a user i can place a Spread bet
+- [ ] As a user i cannot place a a bet more than my bankroll
+- [ ] As a user i cannot place the same bet twice
+- [ ] As a user i cannon place a bet on a settled event
+- [ ] As a user I can view my bet history
+    - [ ] bets that havent settled should show projected winnings
+    - [ ] losing bets should show negative payout in red
+    - [ ] winning bets should show payout in green
 
 There should be a clear separation of user interaction from business logic. 
 We may not care about testing the user interaction, but we definitely care about testing business logic.
