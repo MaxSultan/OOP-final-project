@@ -11,6 +11,7 @@ public class Bet : IDisposable
     decimal? Line;
     public BookOdds BookOdds { private set; get; }
     decimal Payout => Odds > 0 ? Stake * (Odds / 100m) + Stake : Stake * (100m / Math.Abs(Odds)) + Stake;
+    public bool? Win { private set; get; }
     public Bet(Event game, Market market, Selection selection, decimal stake, int odds, BookOdds bookOdds, decimal? line)
     {
         Event = game;
@@ -32,7 +33,13 @@ public class Bet : IDisposable
     {
         string header = Market == Market.Total ? $"{Event.HomeTeam.Abbreviation} vs {Event.AwayTeam.Abbreviation}\nYour Pick: {((TotalSelection)Selection).Side.ToString()}": $"{Event.HomeTeam.Abbreviation} vs {Event.AwayTeam.Abbreviation}\nYour Pick:{((MoneylineSelection)Selection).Team.Abbreviation}";
         string line = Line != null ? $"Line: {Line}\n": Selection.GetType() == typeof(SpreadSelection) ? $"Line: {((SpreadSelection)Selection).Line}\n" : "";
-        return $"{header}\n{line}Market: {Market.ToString()}\nBet: ${Stake}\nOdds: ({Odds})\nProjected Payout: ${Payout:F2}";
+        string eventComplete = Win == null ? "Projected " : "";
+        string payout = Win switch {
+            true => $"\u001b[32m{Payout:F2}\u001b[0m",
+            false => $"\u001b[31m-{Payout:F2}\u001b[0m",
+            _ => $"{Payout:F2}"
+        };
+        return $"{header}\n{line}Market: {Market.ToString()}\nBet: ${Stake}\nOdds: ({Odds})\n{eventComplete}Payout: ${payout}";
     }
 
     public void Dispose(){
@@ -55,13 +62,15 @@ public class Bet : IDisposable
         }
     }
     private void HandleTotalResolution(int total){
-        bool win = ((TotalSelection)Selection).Side == TotalSelectionSideType.Under ? total > Line : total < Line;
+        bool win = ((TotalSelection)Selection).Side == TotalSelectionSideType.Under ? total < Line : total > Line;
         if(win) {
-            Console.WriteLine($"Total bet hit! Payout: {Payout}");
+            Console.WriteLine($"Total bet hit! Payout: {Payout:C}");
             BetSettled?.Invoke(Payout);
+            Win = true;
+        } else {
+            Win = false;
         }
     }
-
     private void HandleMoneylineResolution(Dictionary<string, int> boxScore){
         string winner = "";
         int winningScore = 0;
@@ -75,11 +84,13 @@ public class Bet : IDisposable
         // comparing strings isnt a great solution
         bool win = ((MoneylineSelection)Selection).Team.Abbreviation == winner;
         if(win) {
-            Console.WriteLine($"Moneyline bet hit! Payout: {Payout}");
+            Console.WriteLine($"Moneyline bet hit! Payout: {Payout:C}");
             BetSettled?.Invoke(Payout);
+            Win = true;
+        } else {
+            Win = false;
         }
     }
-
     private void HandleSpreadResolution(Dictionary<string, int> boxScore){
         string winner = "";
         int winningScore = 0;
@@ -96,16 +107,12 @@ public class Bet : IDisposable
         decimal actualSpread = winningScore - losingScore;
         // comparing strings isnt a great solution
         bool win = ((SpreadSelection)Selection).Line > 0 ? (((SpreadSelection)Selection).Team.Abbreviation == winner) && actualSpread > ((SpreadSelection)Selection).Line : actualSpread > ((SpreadSelection)Selection).Line;
-        // did the team i picked cover the spread
-        // if the spread line is negative and my team won I won
-        // if the spread line is negative and i lost by less than the spread, i won
-        // if the spread line is postive and my team lost i lost
-        // if the spread line is positive and my team won by more than the spread line, I won
-        // else I lost
-
         if(win) {
-            Console.WriteLine($"Spread bet hit! Payout: {Payout}");
+            Console.WriteLine($"Spread bet hit! Payout: {Payout:C}");
             BetSettled?.Invoke(Payout);
+            Win = true;
+        } else {
+            Win = false;
         }
     }
 }

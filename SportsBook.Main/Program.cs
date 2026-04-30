@@ -4,6 +4,7 @@ using System.IO;
 using System.Reflection.Metadata;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
 using SportsBook;
 
 static void Main()
@@ -17,9 +18,9 @@ static void Main()
     Dictionary<string, Action> signedInOptions = new Dictionary<string, Action>{
             {"View upcoming games/odds", () => DisplayMenu.ShowBets((from bo in BookOdds where bo.Event.Settled == false select bo).Cast<BookOdds>().ToList())}, 
             {"Show My Profile", () => currentUser.ShowProfile()},
-            {"Place a bet", () => currentUser.PlaceBet(BookOdds)},
+            {"Place a bet", () => DisplayMenu.PlaceBet(BookOdds, currentUser)},
             {"Deposit money", () => currentUser.MakeDeposit()},
-            {"Trigger game finish event", () => DisplayMenu.HandleTriggerEventEnd(Events)},
+            {"Trigger game finish event", () => DisplayMenu.ShowGames(Events)},
             {"View betting history and betslip", () => currentUser.ShowBetHistory()}
     };
 
@@ -44,6 +45,7 @@ public static class DisplayMenu
     }
     public static void ShowMenu(Dictionary<string, Action> options)
     {
+        Console.WriteLine("");
         for (int i = 0; i < options.Count; i++)
         {
             // if there are ordering problems its cause you're indexing into a dictionary
@@ -55,7 +57,7 @@ public static class DisplayMenu
         Console.Clear();
 
         for(int i = 0; i < availableBets.Count(); i++)
-            availableBets[i].PrintOdds();
+            Console.WriteLine($"{availableBets[i]}");
     }
     public static void GetUserMenuSelection(Dictionary<string, Action> options, ref bool KeepGoing){
         ConsoleKeyInfo input = Console.ReadKey();
@@ -73,21 +75,51 @@ public static class DisplayMenu
             }
         } else Console.WriteLine("There was a problem with your input");
     }
-    
     public static void ShowGames(List<Event> games){
         Console.Clear();
         foreach(var game in from g in games where g.Settled == false select g)
             Console.WriteLine(game);
-        int gameSelectionID = InputValidator.GetTypedInput<int>("Select an ID of the game you wish to simulate");
-        IEnumerable<Event> selectedGame = from game in games where game.ID == gameSelectionID select game;
+        int gameSelectionID = InputValidator.GetTypedInput<int>("Select an ID of the game you wish to simulate: ");
+        IEnumerable<Event> selectedGame = from game in games where game.ID == gameSelectionID && game.Settled == false select game;
         if(selectedGame.Any()){
             selectedGame.First().GamePlayed();
         } else {
             Console.WriteLine("Not a valid selection");
         }
     }
-    public static void HandleTriggerEventEnd(List<Event> games){
-        ShowGames(games);
+    public static void PlaceBet(List<BookOdds> availableBets, User user)
+    {
+        Console.Clear();
+        int betID = InputValidator.GetTypedInput<int>("Enter the ID of the Bet you would like to place: ");
+        BookOdds selectedBet = (from availableBet in availableBets where availableBet.ID == betID select availableBet).FirstOrDefault();
+        if (selectedBet != null)
+        {
+            Console.WriteLine(selectedBet);
+            Console.WriteLine($"Your wallet contains {user.Wallet.Bankroll:C}");
+            decimal stake = InputValidator.GetTypedInput<decimal>("What amount would you like to bet? ");
+            if (ValidationService.IsBetValid(wallet: user.Wallet, game: selectedBet.Event, stake: stake, betId: betID, slip: user.BetSlip))
+            {
+                // get users selection
+                Console.WriteLine("Make a selection");
+                for(int i = 0; i < selectedBet.Selections.Count(); i++){
+                    Console.WriteLine($"{i} - {selectedBet.Selections[i].ToString()}");
+                }
+                int selectionInput = InputValidator.GetTypedInput<int>("");
+                if (selectionInput > 1 || selectionInput < 0) {
+                    Console.WriteLine("Thats not a valid selection");
+                    return;
+                }
+                Selection selection = selectedBet.Selections[selectionInput];
+                user.CreateBet(selectedBet: selectedBet, stake: stake, selection: selection);
+            } else {
+                Console.WriteLine("There was an issue placing your bet");
+            }
+            
+        } 
+        else
+        {
+            Console.WriteLine("Please select an available bet");
+        }
     }
 }
 
@@ -95,24 +127,19 @@ public static class SportsBookData
 {
     public static List<Team> LoadTeams()
     {
-        List<Team> Teams = [];
         string TeamsDataPath = "./data/Team.json";
         // load Teams JSON
-        string JsonTeams = File.Exists(TeamsDataPath) ? File.ReadAllText(TeamsDataPath) : "[]";
-        JsonArray teams = (JsonArray)JsonNode.Parse(JsonTeams);
+        string json = File.Exists(TeamsDataPath) ? File.ReadAllText(TeamsDataPath) : "[]";
+        var options = new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true,
+            Converters =
+            {
+                new JsonStringEnumConverter()
+            }
+        };
 
-        foreach(var team in teams)
-            Teams.Add(
-                new Team(
-                    id: (int)team["id"], 
-                    name: (string)team["name"], 
-                    abbreviation: (string)team["abbreviation"], 
-                    city: (string)team["city"], 
-                    state: (string)team["state"], 
-                    conference: (Conference)Enum.Parse(typeof(Conference), (string)team["conference"]), 
-                    division: (Division)Enum.Parse(typeof(Division), (string)team["division"])
-                )
-            );
+        var Teams = JsonSerializer.Deserialize<List<Team>>(json, options);
         return Teams;
     }
     public static List<Event> LoadEvents(List<Team> teams)

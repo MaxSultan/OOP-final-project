@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SportsBook", "SportsBook\Sp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SportsBook.Main", "SportsBook.Main\SportsBook.Main.csproj", "{702AE237-4B80-42D6-B275-8A18730D84FD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SportsBook.Test", "SportsBook.Test\SportsBook.Test.csproj", "{F306587C-1614-4148-ABE4-90E63D7F9CC1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,5 +26,9 @@ Global
 		{702AE237-4B80-42D6-B275-8A18730D84FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{702AE237-4B80-42D6-B275-8A18730D84FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{702AE237-4B80-42D6-B275-8A18730D84FD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F306587C-1614-4148-ABE4-90E63D7F9CC1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F306587C-1614-4148-ABE4-90E63D7F9CC1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F306587C-1614-4148-ABE4-90E63D7F9CC1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F306587C-1614-4148-ABE4-90E63D7F9CC1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

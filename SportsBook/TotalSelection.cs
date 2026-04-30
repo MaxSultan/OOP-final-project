@@ -9,7 +9,7 @@ public class TotalSelection : Selection
 
     public override string ToString()
     {
-        return $"Team: {Side.ToString()}, Odds: {base.Odds}";
+        return $"Team: {Side}, Odds: {base.Odds}";
     }
 }
 

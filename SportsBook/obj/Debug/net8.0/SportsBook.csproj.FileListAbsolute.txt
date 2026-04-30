@@ -9,3 +9,4 @@
 /Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook/obj/Debug/net8.0/refint/SportsBook.dll
 /Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook/obj/Debug/net8.0/SportsBook.pdb
 /Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook/obj/Debug/net8.0/ref/SportsBook.dll
+/Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook/obj/Debug/net8.0/SportsBook.sourcelink.json

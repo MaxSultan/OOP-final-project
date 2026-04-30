@@ -22,22 +22,21 @@ public class BookOdds
         Selections[1] = selections[1];
     }
 
-    public void PrintOdds()
+    public override string ToString()
     {
-        Console.WriteLine($"ID: {ID}\nMarket: {Market}");
-        if(Market != Market.Moneyline) Console.WriteLine($"Line: {Line}");
+        string result = "";
+        result += $"ID: {ID}\nMarket: {Market}\n";
+        if(Line != null) result += $"Line: {Line}\n";
         foreach(Selection selection in Selections){
-            string option = "";
-            if(selection.GetType() == typeof(MoneylineSelection)){
-                option = (selection as MoneylineSelection).Team.Abbreviation;
-            } else if (selection.GetType() == typeof(TotalSelection)){
-                option = (selection as TotalSelection).Side.ToString();
-            } else if (selection.GetType() == typeof(SpreadSelection))
+            string option = selection.GetType() switch
             {
-                option = $"{(selection as SpreadSelection).Team.Abbreviation}, line {(selection as SpreadSelection).Line}";
-            }
-            Console.WriteLine($"{option}, odds: {selection.Odds} ");
+                Type t when t == typeof(MoneylineSelection) => (selection as MoneylineSelection).Team.Abbreviation,
+                Type t when t == typeof(TotalSelection) => (selection as TotalSelection).Side.ToString(),
+                Type t when t == typeof(SpreadSelection) => $"{(selection as SpreadSelection).Team.Abbreviation}, line {(selection as SpreadSelection).Line}",
+                _ => ""
+            };
+            result += $"{option}, odds: {selection.Odds}\n";
         }
-        Console.WriteLine("\n");
+        return result;
     }
 }

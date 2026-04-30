@@ -4,40 +4,11 @@ Goal: Mini sportsbook client
 
 Core functionality:
 - Create bets (moneyline, spread, over/under)
-List of 32 NFL Teams 
-Schedule of 1 week of upcoming games
-Bets for each upcoming game
-
-show existing BookOdds
-filter existing BookOdds (optional)
-Validate selections -- BetValidator
-Create a bet from BookOdds -- create a User, Wallet, 
-Subtract amount from bankroll
-Add Bet to BetSlip
-Show BetSlip
-Show History
-
 - Validate betting rules
-event is not settled, 
-event hasnt happened yet, 
-stake is less than bankroll
-no duplicates on same betslip
-
-
-- Combine bets into parlays
-validateParlay
-Group Bets into Betslips
-
 - Calculate payouts from odds
-
 - Settle bets based on game outcomes
-user wallet 
-
 - Track bankroll
-view wallet
-
 - Maintain betting history
-view betting history
 
 ## OOD
 
@@ -96,35 +67,50 @@ event is not settled,
 event hasnt happened yet, (this will be hard to simulate -- lets postpone) 
 stake is less than bankroll
 no duplicates on same betslip
-- isValidParlay
-no duplicate selections
-no mutually exclusive events
 
 
-# Views
-
+## Presentation Layer
 Book Odds collection
 User Details
 Create Bet
 View BetSlip
 Create Simulation
 
+## What we would do if we had more time
+- add user sign in so its dynamic
+- combine bets into parlays
+- better messaging on why bets are invalid
+- completed events log
+- available bets filtering and sorting
 
-# Todos
-add user sign in so its dynamic
-Format dollar amounts
+## Categories of problems we solved
+- Matching user input to a list of predefined actions
+- Validating input for dynamic types
+- Subscribing to Events in Wallets
 
+# C# Features used
+- Events subscriptions and IDisposable Implementation
+- Inheritance
+- Polymorphism -- Overriding ToString
+- Inheritance (Selection and superSelections)
+- JSON loading 
+- language features -- loops, switch expressions
+- query expressions
+- classes, static classes, interface implementation, records
 
-# Categories of problems we solved
-Matching user input to a list of predefined actions
-Validating input for dynamic types
+## Manual tests
+- [] as a user i can view available bets
+- [] as a user i can view my profile
+- [] as a user i can place a Total bet
+- [] as a user i can place a Moneyline bet
+- [] as a user i can place a Spread bet
+- [] as a user i cannot place a a bet more than my bankroll
+- [] as a user i cannot place the same bet twice
+- [] as a user i cannon place a bet on a settled event
+- [] as a user I can view my bet history
+    - bets that havent settled should show projected winnings
+    - losing bets should show negative payout in red
+    - winning bets should show payout in green
 
-
-# Manual tests
-
-as a user i can view available bets
-as a user i can place a Total bet
-as a user i can place a Moneyline bet
-as a user i can place a Spread bet
-as a user i can view my profile
-as a user I can view my bet history
+There should be a clear separation of user interaction from business logic. 
+We may not care about testing the user interaction, but we definitely care about testing business logic.

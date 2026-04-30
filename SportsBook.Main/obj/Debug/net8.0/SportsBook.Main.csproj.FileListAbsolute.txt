@@ -16,3 +16,4 @@
 /Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook.Main/obj/Debug/net8.0/SportsBook.Main.pdb
 /Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook.Main/obj/Debug/net8.0/SportsBook.Main.genruntimeconfig.cache
 /Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook.Main/obj/Debug/net8.0/ref/SportsBook.Main.dll
+/Users/maxwellsultan/snow_college_programming/OOP-Spring-2026/final-project/SportsBook.Main/obj/Debug/net8.0/SportsBook.Main.sourcelink.json
